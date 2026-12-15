@@ -1,5 +1,5 @@
 // Cache para que la app abra rapido y funcione con mala cobertura en el gimnasio.
-const VERSION = 'entrenador-v2';
+const VERSION = 'entrenador-v3';
 const PROPIOS = [
   './', 'index.html', 'styles.css', 'config.js', 'manifest.webmanifest',
   'js/app.js', 'js/entreno.js', 'js/motor.js', 'js/ejercicios.js', 'js/geo.js', 'js/pose.js', 'js/voz.js', 'js/db.js',
