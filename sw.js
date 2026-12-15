@@ -1,5 +1,5 @@
 // Cache para que la app abra rapido y funcione con mala cobertura en el gimnasio.
-const VERSION = 'entrenador-v3';
+const VERSION = 'entrenador-v4';
 const PROPIOS = [
   './', 'index.html', 'styles.css', 'config.js', 'manifest.webmanifest',
   'js/app.js', 'js/entreno.js', 'js/motor.js', 'js/ejercicios.js', 'js/geo.js', 'js/pose.js', 'js/voz.js', 'js/db.js',
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === location.origin) {
     // red primero: siempre la ultima version si hay conexion
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-cache' })
         .then((r) => { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copia)); return r; })
         .catch(() => caches.match(e.request)),
     );
