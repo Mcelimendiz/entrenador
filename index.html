@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrenador</title>
+<meta name="theme-color" content="#0d0f0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Entrenador">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="p-login" class="pantalla" hidden>
+  <div class="login">
+    <h1>Entrenador</h1>
+    <p class="sub">Entra con tu cuenta para cargar tus rutinas.</p>
+    <form id="f-login">
+      <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
+      <label>Contraseña<input id="l-pass" type="password" autocomplete="current-password" required></label>
+      <button class="primario" type="submit">Entrar</button>
+      <p id="l-error" class="error" role="alert"></p>
+    </form>
+  </div>
+</main>
+
+<main id="p-inicio" class="pantalla" hidden>
+  <header class="cabecera">
+    <div>
+      <p id="i-fecha" class="sub"></p>
+      <h1>Hoy toca</h1>
+    </div>
+    <button id="b-salir" class="enlace" hidden>Salir</button>
+  </header>
+  <section id="i-rutinas"></section>
+  <section>
+    <h2>Entreno libre</h2>
+    <p class="sub">Elige un ejercicio. Te cuento las repeticiones y te corrijo en directo.</p>
+    <div id="i-libre"></div>
+  </section>
+  <p id="i-sync" class="sub pie"></p>
+</main>
+
+<div id="hoja" class="hoja" hidden>
+  <form id="f-libre" class="hoja-caja">
+    <h2 id="h-nombre"></h2>
+    <p id="h-vista" class="sub"></p>
+    <div class="campos">
+      <label>Series<input id="h-series" type="number" min="1" max="10" value="3" inputmode="numeric"></label>
+      <label id="h-lreps">Reps<input id="h-reps" type="number" min="1" max="50" value="10" inputmode="numeric"></label>
+      <label>Peso kg<input id="h-peso" type="number" min="0" step="0.5" inputmode="decimal" placeholder="-"></label>
+      <label>Descanso s<input id="h-descanso" type="number" min="0" step="15" value="90" inputmode="numeric"></label>
+    </div>
+    <button class="primario" type="submit">Empezar con la cámara</button>
+    <label class="secundario archivo">Analizar un vídeo<input id="h-video" type="file" accept="video/*" hidden></label>
+    <button id="h-cerrar" class="enlace" type="button">Cancelar</button>
+  </form>
+</div>
+
+<section id="p-entreno" class="pantalla entreno" hidden>
+  <div class="escena">
+    <video id="video" playsinline muted></video>
+    <canvas id="lienzo"></canvas>
+  </div>
+  <div class="hud-arriba">
+    <button id="b-cerrar" class="icono" aria-label="Terminar entreno"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="titulo">
+      <p id="e-nombre"></p>
+      <p id="e-serie" class="sub"></p>
+    </div>
+    <button id="b-voz" class="icono" aria-label="Voz"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voz-ondas" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
+    <button id="b-camara" class="icono" aria-label="Cambiar cámara"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 015-2M15 14a3 3 0 01-5 2"/></svg></button>
+  </div>
+  <p id="e-aviso" class="aviso" hidden></p>
+  <div class="hud-abajo">
+    <div class="contador"><span id="e-reps">0</span><span id="e-objetivo"></span></div>
+    <p id="e-ultima" class="ultima"></p>
+    <div id="e-manual" class="manual" hidden>
+      <button id="m-menos" class="icono grande" type="button" aria-label="Una menos">-</button>
+      <button id="m-mas" class="icono grande" type="button" aria-label="Una más">+</button>
+    </div>
+    <button id="b-fin-serie" class="primario">Terminar serie</button>
+  </div>
+  <div id="e-cargando" class="cargando"><p id="e-cargando-txt">Preparando la cámara...</p><button id="e-volver" class="secundario" hidden>Volver</button></div>
+</section>
+
+<section id="p-descanso" class="pantalla descanso" hidden>
+  <p class="sub">Descanso</p>
+  <p id="d-tiempo" class="reloj">1:30</p>
+  <div class="d-botones">
+    <button id="d-mas" class="secundario">+15 s</button>
+    <button id="d-saltar" class="secundario">Saltar</button>
+  </div>
+  <div class="tarjeta">
+    <p id="d-serie"></p>
+    <p id="d-fallo" class="fallo"></p>
+    <div class="campos">
+      <label>Reps hechas<input id="d-reps" type="number" min="0" inputmode="numeric"></label>
+      <label>Peso kg<input id="d-peso" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    </div>
+    <p class="sub">¿Cuántas reps te quedaban? (RIR)</p>
+    <div id="d-rir" class="chips">
+      <button type="button" data-rir="0">0</button><button type="button" data-rir="1">1</button><button type="button" data-rir="2">2</button><button type="button" data-rir="3">3</button><button type="button" data-rir="4">4+</button>
+    </div>
+  </div>
+  <p id="d-siguiente" class="siguiente"></p>
+</section>
+
+<section id="p-resumen" class="pantalla" hidden>
+  <header class="cabecera"><div><p class="sub">Entreno terminado</p><h1 id="r-titulo">Resumen</h1></div></header>
+  <div id="r-lista"></div>
+  <label class="notas">¿Cómo te has sentido?<textarea id="r-notas" rows="3" placeholder="Energía, molestias, lo que quieras que sepa tu entrenador"></textarea></label>
+  <button id="r-guardar" class="primario">Guardar</button>
+  <p id="r-estado" class="sub" role="status"></p>
+  <button id="r-inicio" class="secundario" hidden>Volver al inicio</button>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
