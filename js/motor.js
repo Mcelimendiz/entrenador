@@ -66,6 +66,7 @@ export function crearMotor(ej, { onRep = () => {}, onFallo = () => {} } = {}) {
       nota: Math.max(0, 100 - penal),
       conc: +conc.toFixed(2), exc: +exc.toFixed(2), pausa: +pausa.toFixed(2),
       extremo: Math.round(extremo),
+      recorrido: Math.round(Math.abs(extremo - m[0].a)),
       fallos: Object.fromEntries(fallos),
     };
     reps.push(r);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entrenador</title>
-<meta name="theme-color" content="#0d0f0e">
+<meta name="theme-color" content="#07090c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,114 +14,166 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="luces" aria-hidden="true"></div>
 
+<div id="escena" class="escena" hidden>
+  <video id="video" playsinline muted></video>
+  <canvas id="lienzo"></canvas>
+</div>
+
+<nav class="controles cristal-flotante" aria-label="Controles">
+  <button id="b-mano" class="pastilla" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1V4a1.5 1.5 0 013 0v6m0-1a1.5 1.5 0 013 0v4a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L3.5 13a1.5 1.5 0 012.4-1.8L9 14"/></svg>
+    <span>Mano</span>
+  </button>
+  <button id="b-voz" class="pastilla" aria-pressed="true">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ondas" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>
+    <span>Voz</span>
+  </button>
+  <button id="b-camara" class="pastilla solo-icono" aria-label="Girar cámara" hidden>
+    <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 015-2M15 14a3 3 0 01-5 2"/></svg>
+  </button>
+</nav>
+
+<p id="pista" class="pista cristal-flotante" hidden>Apunta con el índice. Mantenlo quieto para pulsar.</p>
+<div id="cursor" class="cursor" hidden aria-hidden="true"><i></i></div>
+
+<!-- Login -->
 <main id="p-login" class="pantalla" hidden>
-  <div class="login">
-    <h1>Entrenador</h1>
-    <p class="sub">Entra con tu cuenta para cargar tus rutinas.</p>
+  <div class="login cristal">
+    <div class="marca"><span class="logo"></span>Entrenador</div>
+    <h1>Bienvenido</h1>
+    <p class="sub">Entra para cargar las rutinas de tu entrenador.</p>
     <form id="f-login">
       <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
       <label>Contraseña<input id="l-pass" type="password" autocomplete="current-password" required></label>
-      <button class="primario" type="submit">Entrar</button>
+      <button class="boton azul" type="submit">Entrar</button>
       <p id="l-error" class="error" role="alert"></p>
     </form>
   </div>
 </main>
 
+<!-- Inicio -->
 <main id="p-inicio" class="pantalla" hidden>
-  <header class="cabecera">
-    <div>
-      <p id="i-fecha" class="sub"></p>
-      <h1>Hoy toca</h1>
-    </div>
-    <button id="b-salir" class="enlace" hidden>Salir</button>
+  <header class="titular">
+    <p id="i-fecha" class="sub"></p>
+    <h1>Hoy</h1>
   </header>
   <section id="i-rutinas"></section>
   <section>
     <h2>Entreno libre</h2>
-    <p class="sub">Elige un ejercicio. Te cuento las repeticiones y te corrijo en directo.</p>
+    <p class="sub">Te cuento las repeticiones y te corrijo en directo.</p>
     <div id="i-libre"></div>
   </section>
   <p id="i-sync" class="sub pie"></p>
+  <button id="b-salir" class="enlace" hidden>Cerrar sesión</button>
 </main>
 
-<div id="hoja" class="hoja" hidden>
-  <form id="f-libre" class="hoja-caja">
-    <h2 id="h-nombre"></h2>
-    <p id="h-vista" class="sub"></p>
-    <div class="campos">
-      <label>Series<input id="h-series" type="number" min="1" max="10" value="3" inputmode="numeric"></label>
-      <label id="h-lreps">Reps<input id="h-reps" type="number" min="1" max="50" value="10" inputmode="numeric"></label>
-      <label>Peso kg<input id="h-peso" type="number" min="0" step="0.5" inputmode="decimal" placeholder="-"></label>
-      <label>Descanso s<input id="h-descanso" type="number" min="0" step="15" value="90" inputmode="numeric"></label>
-    </div>
-    <button class="primario" type="submit">Empezar con la cámara</button>
-    <label class="secundario archivo">Analizar un vídeo<input id="h-video" type="file" accept="video/*" hidden></label>
-    <button id="h-cerrar" class="enlace" type="button">Cancelar</button>
-  </form>
-</div>
+<!-- Configurar entreno libre -->
+<main id="p-config" class="pantalla" hidden>
+  <button id="c-volver" class="boton cristal-boton atras">Volver</button>
+  <header class="titular">
+    <p id="c-grupo" class="sub"></p>
+    <h1 id="c-nombre"></h1>
+    <p id="c-vista" class="sub"></p>
+  </header>
+  <div class="rejilla-2">
+    <div class="cristal ajuste"><p class="etiqueta">Series</p><div id="c-series"></div></div>
+    <div class="cristal ajuste"><p id="c-lreps" class="etiqueta">Reps</p><div id="c-reps"></div></div>
+    <div class="cristal ajuste"><p class="etiqueta">Peso</p><div id="c-peso"></div></div>
+    <div class="cristal ajuste"><p class="etiqueta">Descanso</p><div id="c-descanso"></div></div>
+  </div>
+  <button id="c-empezar" class="boton azul grande">Empezar con la cámara</button>
+  <label class="boton cristal-boton">Analizar un vídeo<input id="c-video" type="file" accept="video/*" hidden></label>
+</main>
 
-<section id="p-entreno" class="pantalla entreno" hidden>
-  <div class="escena">
-    <video id="video" playsinline muted></video>
-    <canvas id="lienzo"></canvas>
+<!-- Serie en directo -->
+<section id="p-vivo" class="pantalla vivo" hidden>
+  <div class="vivo-arriba">
+    <button id="v-fin" class="boton azul fin-serie"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Terminar serie</button>
+    <button id="v-cerrar" class="pastilla solo-icono cristal-flotante" aria-label="Salir del entreno"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="hud-arriba">
-    <button id="b-cerrar" class="icono" aria-label="Terminar entreno"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="titulo">
-      <p id="e-nombre"></p>
-      <p id="e-serie" class="sub"></p>
+  <div class="vivo-info">
+    <p id="v-titulo"></p>
+    <p id="v-detalle" class="sub"></p>
+  </div>
+  <p id="v-aviso" class="aviso" hidden></p>
+  <div class="vivo-abajo">
+    <p id="v-estado" class="estado"></p>
+    <p id="v-reps" class="gigante">0</p>
+    <p id="v-objetivo" class="objetivo"></p>
+    <p id="v-ultima" class="ultima"></p>
+    <div id="v-manual" class="manual" hidden>
+      <button id="m-menos" class="boton cristal-boton" aria-label="Una menos">-</button>
+      <button id="m-mas" class="boton cristal-boton" aria-label="Una más">+</button>
     </div>
-    <button id="b-voz" class="icono" aria-label="Voz"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voz-ondas" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
-    <button id="b-camara" class="icono" aria-label="Cambiar cámara"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 015-2M15 14a3 3 0 01-5 2"/></svg></button>
   </div>
-  <p id="e-aviso" class="aviso" hidden></p>
-  <div class="hud-abajo">
-    <div class="contador"><span id="e-reps">0</span><span id="e-objetivo"></span></div>
-    <p id="e-ultima" class="ultima"></p>
-    <div id="e-manual" class="manual" hidden>
-      <button id="m-menos" class="icono grande" type="button" aria-label="Una menos">-</button>
-      <button id="m-mas" class="icono grande" type="button" aria-label="Una más">+</button>
-    </div>
-    <button id="b-fin-serie" class="primario">Terminar serie</button>
-  </div>
-  <div id="e-cargando" class="cargando"><p id="e-cargando-txt">Preparando la cámara...</p><button id="e-volver" class="secundario" hidden>Volver</button></div>
+  <div id="v-cargando" class="cargando"><p id="v-cargando-txt">Preparando la cámara...</p><button id="v-volver" class="boton cristal-boton" hidden>Volver</button></div>
 </section>
 
-<section id="p-descanso" class="pantalla descanso" hidden>
-  <p class="sub">Descanso</p>
-  <p id="d-tiempo" class="reloj">1:30</p>
-  <div class="d-botones">
-    <button id="d-mas" class="secundario">+15 s</button>
-    <button id="d-saltar" class="secundario">Saltar</button>
-  </div>
-  <div class="tarjeta">
-    <p id="d-serie"></p>
-    <p id="d-fallo" class="fallo"></p>
-    <div class="campos">
-      <label>Reps hechas<input id="d-reps" type="number" min="0" inputmode="numeric"></label>
-      <label>Peso kg<input id="d-peso" type="number" min="0" step="0.5" inputmode="decimal"></label>
+<!-- Resumen de serie + descanso -->
+<main id="p-serie" class="pantalla" hidden>
+  <header class="titular fila-titular">
+    <div><p class="sub">Resumen de la serie</p><h1 id="s-titulo"></h1></div>
+    <p id="s-descanso" class="descanso cristal-flotante">Descanso <b id="s-descanso-t">1:30</b></p>
+  </header>
+  <div class="panel">
+    <figure class="cristal tile replay"><video id="s-replay" playsinline muted loop></video><figcaption>Repetición</figcaption></figure>
+    <div class="cristal tile">
+      <p class="etiqueta">Hechas</p>
+      <p class="cifra"><span id="s-reps"></span> <small id="s-reps-ud">reps</small></p>
+      <p class="sub">Tiempo de la serie <b id="s-tiempo"></b></p>
     </div>
-    <p class="sub">¿Cuántas reps te quedaban? (RIR)</p>
-    <div id="d-rir" class="chips">
-      <button type="button" data-rir="0">0</button><button type="button" data-rir="1">1</button><button type="button" data-rir="2">2</button><button type="button" data-rir="3">3</button><button type="button" data-rir="4">4+</button>
+    <div class="cristal tile">
+      <p class="etiqueta">Nota media</p>
+      <p id="s-nota" class="cifra"></p>
+      <p id="s-fallo" class="fallo"></p>
+    </div>
+    <div class="cristal tile">
+      <p class="etiqueta">Punto final del movimiento</p>
+      <div class="lados"><p><i class="punto izq"></i>Izq. <b id="s-ext-l"></b></p><p><i class="punto der"></i>Der. <b id="s-ext-r"></b></p></div>
+    </div>
+    <div class="cristal tile">
+      <p class="etiqueta">Fatiga</p>
+      <p id="s-fatiga" class="cifra"></p>
+      <div class="barra"><i id="s-fatiga-barra"></i></div>
+      <p id="s-fatiga-txt" class="sub"></p>
+    </div>
+    <div class="cristal tile ancho">
+      <p class="etiqueta">Ángulo de la articulación <span class="leyenda"><i class="punto izq"></i>Izq. <i class="punto der"></i>Der.</span></p>
+      <div id="s-curva" class="grafica"></div>
+    </div>
+    <div class="cristal tile ancho">
+      <p class="etiqueta">Velocidad de subida por rep</p>
+      <div id="s-velocidad" class="grafica"></div>
+    </div>
+    <div class="cristal tile ancho ajustes">
+      <div class="ajuste-fila"><p class="etiqueta">Reps hechas</p><div id="s-ajuste-reps"></div></div>
+      <div class="ajuste-fila"><p class="etiqueta">Peso usado</p><div id="s-ajuste-peso"></div></div>
+      <div class="rir"><p class="etiqueta">Reps que te quedaban (RIR)</p><div id="s-rir"></div></div>
     </div>
   </div>
-  <p id="d-siguiente" class="siguiente"></p>
-</section>
+  <p id="s-proxima" class="proxima"></p>
+  <div class="acciones">
+    <button id="s-terminar" class="boton cristal-boton">Terminar entreno</button>
+    <button id="s-mas" class="boton cristal-boton">+15 s</button>
+    <button id="s-siguiente" class="boton azul">Siguiente serie</button>
+  </div>
+</main>
 
-<section id="p-resumen" class="pantalla" hidden>
-  <header class="cabecera"><div><p class="sub">Entreno terminado</p><h1 id="r-titulo">Resumen</h1></div></header>
+<!-- Resumen final -->
+<main id="p-resumen" class="pantalla" hidden>
+  <header class="titular"><p class="sub">Entreno terminado</p><h1 id="r-titulo">Resumen</h1></header>
   <div id="r-lista"></div>
   <label class="notas">¿Cómo te has sentido?<textarea id="r-notas" rows="3" placeholder="Energía, molestias, lo que quieras que sepa tu entrenador"></textarea></label>
-  <button id="r-guardar" class="primario">Guardar</button>
+  <button id="r-guardar" class="boton azul">Guardar</button>
   <p id="r-estado" class="sub" role="status"></p>
-  <button id="r-inicio" class="secundario" hidden>Volver al inicio</button>
-</section>
+  <button id="r-inicio" class="boton cristal-boton" hidden>Volver al inicio</button>
+</main>
 
 <script type="module" src="js/app.js"></script>
 </body>
