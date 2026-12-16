@@ -352,11 +352,11 @@ function limpiar() {
 // ---------- Fin ----------
 
 function finalizar(incompleta) {
-  clearInterval(g.timer);
+  limpiar();
   g.incompleta = incompleta;
   g.dolor = null;
   const hechas = [...g.resultados.values()];
-  if (!hechas.length) { limpiar(); g = null; ctx.alSalir(); return; }
+  if (!hechas.length) { g = null; ctx.alSalir(); return; }
   const { item } = g;
   $('gf-titulo').textContent = item.nombre;
   const porDolor = g.motivos.some((m) => m.motivo === 'dolor');
