@@ -14,7 +14,7 @@ const AVISO_MS = 2600;
 const SIN_VER_S = 2.5;
 const PAUSA_TRAS_ULTIMA_MS = 900;
 const VOZ_CORTA = { tempo: 'Baja más lento' };
-const COLORES = { L: '#0a84ff', R: '#64d2ff' };
+const COLORES = { L: '#c8ff2e', R: '#e8eae4' };
 
 let s = null;
 

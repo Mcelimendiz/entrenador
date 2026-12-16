@@ -4,6 +4,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../config.js';
 
 const CLAVE_COLA = 'sesiones_pendientes';
 const CLAVE_RUTINAS = 'rutinas_cache';
+const CLAVE_HISTORIAL = 'historial_cache';
 let cliente = null;
 
 export const hayServidor = () => Boolean(SUPABASE_URL && SUPABASE_KEY);
@@ -80,4 +81,28 @@ export async function sincronizar() {
   }
   escribir(CLAVE_COLA, fallidas);
   return fallidas.length;
+}
+
+// Sesiones de los ultimos dias (entrenos, carreras y comidas) + las que aun no se han subido.
+export async function historial(dias = 42) {
+  const c = await db();
+  const cola = leer(CLAVE_COLA, []);
+  let lista = leer(CLAVE_HISTORIAL, []);
+  if (c && (await usuario())) {
+    const desde = new Date(Date.now() - dias * 864e5).toISOString();
+    const { data, error } = await c.from('sesiones').select('*').gte('inicio', desde).order('inicio', { ascending: false }).limit(400);
+    if (error) console.error('Error cargando historial', error);
+    else { lista = data; escribir(CLAVE_HISTORIAL, data); }
+  }
+  const ids = new Set(lista.map((x) => x.id));
+  return [...cola.filter((x) => !ids.has(x.id)), ...lista].sort((a, b) => b.inicio.localeCompare(a.inicio));
+}
+
+export async function borrarSesion(id) {
+  escribir(CLAVE_COLA, leer(CLAVE_COLA, []).filter((x) => x.id !== id));
+  escribir(CLAVE_HISTORIAL, leer(CLAVE_HISTORIAL, []).filter((x) => x.id !== id));
+  const c = await db();
+  if (!c || !(await usuario())) return;
+  const { error } = await c.from('sesiones').delete().eq('id', id);
+  if (error) throw new Error('No se pudo borrar en el servidor');
 }

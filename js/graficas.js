@@ -1,6 +1,6 @@
 // Graficas del resumen de serie, en SVG (se dibujan al ancho real del contenedor).
-const AZUL = '#0a84ff';
-const CIAN = '#64d2ff';
+const AZUL = 'rgba(200, 255, 46, .45)';
+const CIAN = '#c8ff2e';
 
 // series: [{nombre, color, puntos:[{t, v}]}]
 export function lineas(el, series, { min = 0, max = 180, sufijo = '°' } = {}) {

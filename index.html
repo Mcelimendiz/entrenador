@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entrenador</title>
-<meta name="theme-color" content="#07090c">
+<meta name="theme-color" content="#050505">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -42,59 +42,236 @@
 <p id="pista" class="pista cristal-flotante" hidden>Apunta con el índice. Mantenlo quieto para pulsar.</p>
 <div id="cursor" class="cursor" hidden aria-hidden="true"><i></i></div>
 
+<!-- Menu inferior -->
+<nav id="menu" class="menu" aria-label="Secciones" hidden>
+  <button data-tab="entrena" aria-label="Entrena"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><span>Entrena</span></button>
+  <button data-tab="come" aria-label="Come"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span>Come</span></button>
+  <button id="b-central" class="central" aria-label="Empezar entreno"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+  <button data-tab="progreso" aria-label="Progreso"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg><span>Progreso</span></button>
+  <button data-tab="perfil" aria-label="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span>Perfil</span></button>
+</nav>
+
 <!-- Login -->
 <main id="p-login" class="pantalla" hidden>
-  <div class="login cristal">
+  <div class="login carta">
     <div class="marca"><span class="logo"></span>Entrenador</div>
-    <h1>Bienvenido</h1>
+    <p class="antetitulo">Bienvenido</p>
+    <h1>Entra y <em>entrena</em></h1>
     <p class="sub">Entra para cargar las rutinas de tu entrenador.</p>
     <form id="f-login">
       <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
       <label>Contraseña<input id="l-pass" type="password" autocomplete="current-password" required></label>
-      <button class="boton azul" type="submit">Entrar</button>
+      <button class="boton primario" type="submit">Entrar</button>
       <p id="l-error" class="error" role="alert"></p>
     </form>
   </div>
 </main>
 
-<!-- Inicio -->
-<main id="p-inicio" class="pantalla" hidden>
+<!-- Entrena -->
+<main id="p-entrena" class="pantalla con-menu" hidden>
   <header class="titular">
-    <p id="i-fecha" class="sub"></p>
-    <h1>Hoy</h1>
+    <p id="e-fecha" class="antetitulo"></p>
+    <h1 id="e-titulo">Hoy</h1>
   </header>
-  <section id="i-rutinas"></section>
-  <section>
-    <h2>Entreno libre</h2>
-    <p class="sub">Te cuento las repeticiones y te corrijo en directo.</p>
-    <div id="i-libre"></div>
-  </section>
-  <p id="i-sync" class="sub pie"></p>
-  <button id="b-salir" class="enlace" hidden>Cerrar sesión</button>
+  <div id="e-semana" class="semana"></div>
+  <section id="e-hero"></section>
+  <button id="e-corto" class="fila-accion carta" hidden>
+    <span class="icono"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+    <span class="texto"><b>¿Poco tiempo?</b><small id="e-corto-txt"></small></span>
+    <svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="rejilla-acciones">
+    <button class="carta accion" data-ir="libre"><span class="icono"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Entreno libre</b><small>Elige ejercicio y la cámara cuenta</small></button>
+    <button class="carta accion" data-ir="rutinas"><span class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><b>Mis rutinas</b><small id="e-n-rutinas">De tu entrenador</small></button>
+    <button class="carta accion" data-ir="correr"><span class="icono"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M7 21l3-6 3 2 1 4M10 15l1-5 4 3 3-1M11 10l-3 1-2 3"/></svg></span><b>Correr</b><small>GPS al aire libre</small></button>
+    <button class="carta accion" data-ir="analizar"><span class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>Analizar vídeo</b><small>Nota tu técnica</small></button>
+  </div>
+  <button id="e-recupera" class="fila-accion carta" data-ir="progreso">
+    <span class="icono"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 016 13.5C6 10 9 9 9 6c1.5 1 3 2.5 3 5 1-1 1-3 0-8z"/></svg></span>
+    <span class="texto"><b>Recuperación</b><small id="e-recupera-txt">Músculos cargados en las últimas 72 h</small></span>
+    <svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="cabecera-seccion"><h2>Entrenamientos para probar</h2></div>
+  <div id="e-filtros" class="filtros"></div>
+  <div id="e-plantillas" class="carrusel"></div>
+  <p id="e-sync" class="sub pie"></p>
+</main>
+
+<!-- Biblioteca: entreno libre -->
+<main id="p-libre" class="pantalla" hidden>
+  <button class="boton cristal-boton atras" data-volver>Volver</button>
+  <header class="titular">
+    <p class="antetitulo">Entreno libre</p>
+    <h1>Elige tu <em>ejercicio</em></h1>
+    <p id="b-sub" class="sub">Te cuento las repeticiones y te corrijo en directo.</p>
+  </header>
+  <div id="b-lista"></div>
+</main>
+
+<!-- Mis rutinas -->
+<main id="p-rutinas" class="pantalla" hidden>
+  <button class="boton cristal-boton atras" data-volver>Volver</button>
+  <header class="titular">
+    <p class="antetitulo">De tu entrenador</p>
+    <h1>Mis <em>rutinas</em></h1>
+  </header>
+  <section id="r-rutinas"></section>
 </main>
 
 <!-- Configurar entreno libre -->
 <main id="p-config" class="pantalla" hidden>
   <button id="c-volver" class="boton cristal-boton atras">Volver</button>
   <header class="titular">
-    <p id="c-grupo" class="sub"></p>
+    <p id="c-grupo" class="antetitulo"></p>
     <h1 id="c-nombre"></h1>
     <p id="c-vista" class="sub"></p>
   </header>
   <div class="rejilla-2">
-    <div class="cristal ajuste"><p class="etiqueta">Series</p><div id="c-series"></div></div>
-    <div class="cristal ajuste"><p id="c-lreps" class="etiqueta">Reps</p><div id="c-reps"></div></div>
-    <div class="cristal ajuste"><p class="etiqueta">Peso</p><div id="c-peso"></div></div>
-    <div class="cristal ajuste"><p class="etiqueta">Descanso</p><div id="c-descanso"></div></div>
+    <div class="carta ajuste"><p class="etiqueta">Series</p><div id="c-series"></div></div>
+    <div class="carta ajuste"><p id="c-lreps" class="etiqueta">Reps</p><div id="c-reps"></div></div>
+    <div class="carta ajuste"><p class="etiqueta">Peso</p><div id="c-peso"></div></div>
+    <div class="carta ajuste"><p class="etiqueta">Descanso</p><div id="c-descanso"></div></div>
   </div>
-  <button id="c-empezar" class="boton azul grande">Empezar con la cámara</button>
+  <button id="c-empezar" class="boton primario grande">Empezar con la cámara</button>
   <label class="boton cristal-boton">Analizar un vídeo<input id="c-video" type="file" accept="video/*" hidden></label>
+</main>
+
+<!-- Come -->
+<main id="p-come" class="pantalla con-menu" hidden>
+  <header class="titular">
+    <p class="antetitulo">Come</p>
+    <h1>Lo que <em>comes</em> hoy</h1>
+    <p class="sub">Apúntalo al terminar cada comida. Tu entrenador lo ve.</p>
+  </header>
+  <div class="anillos">
+    <div class="carta anillo-tile"><div id="n-anillo-p"></div><p class="etiqueta">Proteína</p></div>
+    <div class="carta anillo-tile"><div id="n-anillo-k"></div><p class="etiqueta">Calorías</p></div>
+  </div>
+  <section class="carta bloque">
+    <p class="antetitulo">Apuntar comida</p>
+    <div id="n-momento" class="filtros"></div>
+    <div class="ajuste-fila"><p class="etiqueta">Calorías</p><div id="n-kcal"></div></div>
+    <div class="ajuste-fila"><p class="etiqueta">Proteína</p><div id="n-prot"></div></div>
+    <button id="n-apuntar" class="boton primario">Apuntar</button>
+  </section>
+  <div class="cabecera-seccion"><h2>Hoy</h2></div>
+  <div id="n-lista"></div>
+</main>
+
+<!-- Progreso -->
+<main id="p-progreso" class="pantalla con-menu" hidden>
+  <header class="titular">
+    <p class="antetitulo">Progreso</p>
+    <h1>Tu <em>semana</em></h1>
+  </header>
+  <section class="carta bloque centro">
+    <p class="antetitulo">Esta semana · correr</p>
+    <div id="g-anillo"></div>
+    <div id="g-semanas" class="semanas"></div>
+  </section>
+  <section class="carta bloque">
+    <p class="antetitulo">Ritmo medio · 6 semanas</p>
+    <h3 id="g-ritmo-tit">Cada semana más rápido</h3>
+    <div id="g-ritmo" class="grafica"></div>
+  </section>
+  <section class="carta bloque">
+    <p class="antetitulo">Series por músculo · 7 días</p>
+    <p class="sub">Objetivo: 10-20 series por músculo grande.</p>
+    <div id="g-musculos" class="musculos"></div>
+  </section>
+  <div class="cabecera-seccion"><h2>Tus marcas</h2></div>
+  <p class="sub">1RM estimado (Epley) con tu mejor serie de las últimas 6 semanas.</p>
+  <div id="g-marcas" class="carrusel marcas"></div>
+  <div class="cabecera-seccion"><h2>Historial</h2></div>
+  <div id="g-historial"></div>
+</main>
+
+<!-- Perfil -->
+<main id="p-perfil" class="pantalla con-menu" hidden>
+  <header class="titular">
+    <p class="antetitulo">Perfil</p>
+    <h1>Tus <em>ajustes</em></h1>
+    <p id="f-email" class="sub"></p>
+  </header>
+  <section class="carta bloque">
+    <p class="antetitulo">Objetivos</p>
+    <div class="ajuste-fila"><p class="etiqueta">Proteína al día</p><div id="f-prot"></div></div>
+    <div class="ajuste-fila"><p class="etiqueta">Calorías al día (0 = sin objetivo)</p><div id="f-kcal"></div></div>
+    <div class="ajuste-fila"><p class="etiqueta">Kilómetros por semana</p><div id="f-km"></div></div>
+  </section>
+  <section class="carta bloque">
+    <p class="antetitulo">Control</p>
+    <p class="sub">Mano: apunta con el índice y mantenlo quieto 1 s para pulsar. Voz: correcciones habladas. Están arriba a la derecha.</p>
+    <p id="f-sync" class="sub"></p>
+  </section>
+  <button id="b-salir" class="boton cristal-boton" hidden>Cerrar sesión</button>
+</main>
+
+<!-- Correr: preparar -->
+<main id="p-correr" class="pantalla" hidden>
+  <button class="boton cristal-boton atras" data-volver>Volver</button>
+  <header class="titular">
+    <p class="antetitulo">Correr</p>
+    <h1>Corre <em>libre</em></h1>
+    <p class="sub">Tu carrera en directo. Solo tú y el camino.</p>
+  </header>
+  <div class="carta mapa-mini"><canvas id="k-mini"></canvas><p id="k-gps" class="pildora">Buscando GPS...</p></div>
+  <p class="antetitulo separado">Objetivo</p>
+  <div id="k-tipo" class="tipos"></div>
+  <div id="k-valor-fila" class="carta ajuste" hidden><p id="k-valor-et" class="etiqueta">Distancia</p><div id="k-valor"></div></div>
+  <button id="k-empezar" class="boton primario grande"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Empezar carrera</button>
+  <p class="sub nota-pie">Deja la app abierta y la pantalla encendida: el GPS de una web se para si bloqueas el móvil.</p>
+</main>
+
+<!-- Correr: cuenta atras + en vivo + fin -->
+<section id="p-carrera" class="pantalla carrera" hidden>
+  <canvas id="k-mapa"></canvas>
+  <div id="k-cuenta" class="cuenta" hidden>
+    <p class="antetitulo">Prepárate</p>
+    <div id="k-cuenta-anillo"></div>
+    <p id="k-cuenta-obj" class="cuenta-obj"></p>
+  </div>
+  <div class="carrera-arriba">
+    <p class="pildora"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/></svg>En vivo <i class="punto-vivo"></i></p>
+    <p id="k-precision" class="pildora"></p>
+  </div>
+  <div class="carrera-panel carta">
+    <p class="antetitulo"><i class="punto-vivo"></i> <span id="k-estado">En vivo · GPS</span></p>
+    <div class="carrera-datos">
+      <p><small>Distancia</small><b id="k-dist">0.00</b><small>km</small></p>
+      <p><small>Tiempo</small><b id="k-tiempo">0:00</b></p>
+      <p><small>Ritmo</small><b id="k-ritmo">-:--</b><small>/km</small></p>
+    </div>
+    <div class="barra"><i id="k-progreso"></i></div>
+    <div class="carrera-botones">
+      <button id="k-pausa" class="boton cristal-boton">Pausa</button>
+      <button id="k-parar" class="boton primario">Terminar</button>
+    </div>
+  </div>
+</section>
+
+<main id="p-fin-carrera" class="pantalla" hidden>
+  <header class="titular">
+    <p class="antetitulo">Carrera terminada</p>
+    <h1>Buen <em>trabajo</em></h1>
+  </header>
+  <section class="carta bloque centro"><div id="k-fin-anillo"></div></section>
+  <div class="panel">
+    <div class="carta tile"><p class="etiqueta">Tiempo</p><p id="k-fin-tiempo" class="cifra"></p></div>
+    <div class="carta tile"><p class="etiqueta">Ritmo medio</p><p id="k-fin-ritmo" class="cifra"></p></div>
+    <div class="carta tile ancho"><p class="etiqueta">Ruta</p><div id="k-fin-ruta" class="ruta"></div></div>
+    <div class="carta tile ancho"><p class="etiqueta">Parciales por km</p><div id="k-fin-parciales"></div></div>
+  </div>
+  <label class="notas">¿Cómo te has sentido?<textarea id="k-notas" rows="3" placeholder="Piernas, respiración, terreno"></textarea></label>
+  <button id="k-guardar" class="boton primario">Guardar carrera</button>
+  <p id="k-fin-estado" class="sub" role="status"></p>
+  <button id="k-salir" class="boton cristal-boton">Volver sin guardar</button>
 </main>
 
 <!-- Serie en directo -->
 <section id="p-vivo" class="pantalla vivo" hidden>
   <div class="vivo-arriba">
-    <button id="v-fin" class="boton azul fin-serie"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Terminar serie</button>
+    <button id="v-fin" class="boton primario fin-serie"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Terminar serie</button>
     <button id="v-cerrar" class="pastilla solo-icono cristal-flotante" aria-label="Salir del entreno"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="vivo-info">
@@ -118,40 +295,40 @@
 <!-- Resumen de serie + descanso -->
 <main id="p-serie" class="pantalla" hidden>
   <header class="titular fila-titular">
-    <div><p class="sub">Resumen de la serie</p><h1 id="s-titulo"></h1></div>
+    <div><p class="antetitulo">Resumen de la serie</p><h1 id="s-titulo"></h1></div>
     <p id="s-descanso" class="descanso cristal-flotante">Descanso <b id="s-descanso-t">1:30</b></p>
   </header>
   <div class="panel">
-    <figure class="cristal tile replay"><video id="s-replay" playsinline muted loop></video><figcaption>Repetición</figcaption></figure>
-    <div class="cristal tile">
+    <figure class="carta tile replay"><video id="s-replay" playsinline muted loop></video><figcaption>Repetición</figcaption></figure>
+    <div class="carta tile">
       <p class="etiqueta">Hechas</p>
       <p class="cifra"><span id="s-reps"></span> <small id="s-reps-ud">reps</small></p>
       <p class="sub">Tiempo de la serie <b id="s-tiempo"></b></p>
     </div>
-    <div class="cristal tile">
+    <div class="carta tile">
       <p class="etiqueta">Nota media</p>
       <p id="s-nota" class="cifra"></p>
       <p id="s-fallo" class="fallo"></p>
     </div>
-    <div class="cristal tile">
+    <div class="carta tile">
       <p class="etiqueta">Punto final del movimiento</p>
       <div class="lados"><p><i class="punto izq"></i>Izq. <b id="s-ext-l"></b></p><p><i class="punto der"></i>Der. <b id="s-ext-r"></b></p></div>
     </div>
-    <div class="cristal tile">
+    <div class="carta tile">
       <p class="etiqueta">Fatiga</p>
       <p id="s-fatiga" class="cifra"></p>
       <div class="barra"><i id="s-fatiga-barra"></i></div>
       <p id="s-fatiga-txt" class="sub"></p>
     </div>
-    <div class="cristal tile ancho">
+    <div class="carta tile ancho">
       <p class="etiqueta">Ángulo de la articulación <span class="leyenda"><i class="punto izq"></i>Izq. <i class="punto der"></i>Der.</span></p>
       <div id="s-curva" class="grafica"></div>
     </div>
-    <div class="cristal tile ancho">
+    <div class="carta tile ancho">
       <p class="etiqueta">Velocidad de subida por rep</p>
       <div id="s-velocidad" class="grafica"></div>
     </div>
-    <div class="cristal tile ancho ajustes">
+    <div class="carta tile ancho ajustes">
       <div class="ajuste-fila"><p class="etiqueta">Reps hechas</p><div id="s-ajuste-reps"></div></div>
       <div class="ajuste-fila"><p class="etiqueta">Peso usado</p><div id="s-ajuste-peso"></div></div>
       <div class="rir"><p class="etiqueta">Reps que te quedaban (RIR)</p><div id="s-rir"></div></div>
@@ -161,16 +338,16 @@
   <div class="acciones">
     <button id="s-terminar" class="boton cristal-boton">Terminar entreno</button>
     <button id="s-mas" class="boton cristal-boton">+15 s</button>
-    <button id="s-siguiente" class="boton azul">Siguiente serie</button>
+    <button id="s-siguiente" class="boton primario">Siguiente serie</button>
   </div>
 </main>
 
 <!-- Resumen final -->
 <main id="p-resumen" class="pantalla" hidden>
-  <header class="titular"><p class="sub">Entreno terminado</p><h1 id="r-titulo">Resumen</h1></header>
+  <header class="titular"><p class="antetitulo">Entreno terminado</p><h1 id="r-titulo">Resumen</h1></header>
   <div id="r-lista"></div>
   <label class="notas">¿Cómo te has sentido?<textarea id="r-notas" rows="3" placeholder="Energía, molestias, lo que quieras que sepa tu entrenador"></textarea></label>
-  <button id="r-guardar" class="boton azul">Guardar</button>
+  <button id="r-guardar" class="boton primario">Guardar</button>
   <p id="r-estado" class="sub" role="status"></p>
   <button id="r-inicio" class="boton cristal-boton" hidden>Volver al inicio</button>
 </main>

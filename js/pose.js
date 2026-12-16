@@ -49,7 +49,7 @@ export const cargarManos = () => cargar('mano', async () => {
   });
 });
 
-const AZUL = '#0a84ff';
+const AZUL = '#c8ff2e';
 
 // opciones: espejo, resaltar (indices), etiquetas [{i, texto}]
 export function dibujar(ctx, lm, conexiones, { espejo = false, resaltar = [], etiquetas = [] } = {}) {
@@ -66,7 +66,7 @@ export function dibujar(ctx, lm, conexiones, { espejo = false, resaltar = [], et
   ctx.lineJoin = 'round';
   ctx.shadowColor = AZUL;
   ctx.shadowBlur = g * 6;
-  ctx.strokeStyle = 'rgba(120, 190, 255, .95)';
+  ctx.strokeStyle = 'rgba(200, 255, 46, .95)';
   ctx.lineWidth = g;
   ctx.beginPath();
   for (const { start, end } of conexiones) {
@@ -82,7 +82,7 @@ export function dibujar(ctx, lm, conexiones, { espejo = false, resaltar = [], et
     const p = lm[i];
     if (!visible(p) || (i >= 17 && i <= 22)) continue;
     const clave = resaltar.includes(i);
-    ctx.fillStyle = clave ? '#fff' : 'rgba(200, 228, 255, .9)';
+    ctx.fillStyle = clave ? '#fff' : 'rgba(236, 255, 190, .9)';
     ctx.beginPath();
     ctx.arc(X(p), Y(p), clave ? g * 2.4 : g * 1.2, 0, Math.PI * 2);
     ctx.fill();
@@ -99,7 +99,7 @@ export function dibujar(ctx, lm, conexiones, { espejo = false, resaltar = [], et
     const h = fuente * 1.7;
     const x = X(p) + (X(p) < W / 2 ? -w - g * 4 : g * 4);
     const y = Y(p) - h / 2;
-    ctx.fillStyle = 'rgba(10, 14, 22, .72)';
+    ctx.fillStyle = 'rgba(8, 10, 8, .72)';
     ctx.strokeStyle = 'rgba(255, 255, 255, .22)';
     ctx.lineWidth = 1;
     ctx.beginPath();
