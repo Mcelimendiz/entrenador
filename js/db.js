@@ -5,6 +5,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../config.js';
 const CLAVE_COLA = 'sesiones_pendientes';
 const CLAVE_RUTINAS = 'rutinas_cache';
 const CLAVE_HISTORIAL = 'historial_cache';
+const CLAVE_BIBLIOTECA = 'biblioteca_cache';
 let cliente = null;
 
 export const hayServidor = () => Boolean(SUPABASE_URL && SUPABASE_KEY);
@@ -56,6 +57,22 @@ export async function rutinas() {
   }
   escribir(CLAVE_RUTINAS, data);
   return { lista: data, offline: false };
+}
+
+// Biblioteca del entrenador (ejercicios, rutinas fijas, programas con niveles, sitios, semana tipo).
+// Sin red, la ultima copia guardada en el movil. null si nunca se ha cargado.
+export async function biblioteca() {
+  const c = await db();
+  if (!c || !(await usuario())) return leer(CLAVE_BIBLIOTECA, null);
+  const { data, error } = await c.from('biblioteca').select('tipo, datos');
+  if (error) {
+    console.error('Error cargando la biblioteca', error);
+    return leer(CLAVE_BIBLIOTECA, null);
+  }
+  const b = { ejercicio: [], rutina: [], programa: [], sitio: [], semana: [] };
+  for (const f of data) b[f.tipo]?.push(f.datos);
+  escribir(CLAVE_BIBLIOTECA, b);
+  return b;
 }
 
 export const esHoy = (fecha) => fecha === hoyISO();

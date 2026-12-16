@@ -7,7 +7,7 @@ const MAX_SERIES_BARRA = 30;     // la franja 10-20 queda en el tercio central
 const REPS_MAX_EPLEY = 12;
 
 const esCarrera = (x) => x.origen === 'gps';
-const esEntreno = (x) => x.origen !== 'gps' && x.origen !== 'comida';
+const esEntreno = (x) => x.origen !== 'gps' && x.origen !== 'comida' && x.origen !== 'guiado';
 const fechaCorta = (d) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 const metros = (x) => x.ejercicios?.[0]?.metros ?? 0;
 
@@ -137,6 +137,6 @@ export function pintarProgreso(lista) {
 // Dias de esta semana con algo hecho (entreno o carrera), como ISO AAAA-MM-DD locales.
 export function diasHechos(lista) {
   const desde = lunes().getTime();
-  return new Set(lista.filter((x) => x.origen !== 'comida' && new Date(x.inicio).getTime() >= desde)
+  return new Set(lista.filter((x) => x.origen !== 'comida' && x.origen !== 'guiado' && new Date(x.inicio).getTime() >= desde)
     .map((x) => { const d = new Date(x.inicio); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }));
 }

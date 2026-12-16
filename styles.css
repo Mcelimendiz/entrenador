@@ -1,4 +1,4 @@
-/* Negro profundo, un acento lima con brillo de neon, titulares en dos tonos. Tipografia y gestos de Apple. */
+/* Estilo iPhone: fondo gris agrupado, tarjetas blancas, separadores finos, letra del sistema. Oscuro si el iPhone esta en oscuro o la camara esta activa. */
 :root {
   --fondo: #050505;
   --carta: #0f100f;
@@ -22,7 +22,7 @@
   --titulos: -apple-system, BlinkMacSystemFont, "SF Pro Display", Geist, system-ui, sans-serif;
   --seguro-arriba: env(safe-area-inset-top);
   --seguro-abajo: env(safe-area-inset-bottom);
-  color-scheme: dark;
+  color-scheme: light dark;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--fondo); }
@@ -79,7 +79,7 @@ button { cursor: pointer; border: 0; background: none; text-align: inherit; }
 .primario { background: var(--lima); color: var(--sobre-lima);
   box-shadow: 0 0 28px -6px var(--lima-brillo), inset 0 1px 0 rgba(255, 255, 255, .5); }
 .primario svg { fill: currentColor; stroke: none; }
-.cristal-boton { background: rgba(255, 255, 255, .05); border: 1px solid var(--borde-fuerte); }
+.cristal-boton { background: var(--relleno); border: 1px solid var(--borde-fuerte); }
 .boton:active, .pastilla:active, .boton.pulsado, .pastilla.pulsado,
 .accion:active, .fila-accion:active, .accion.pulsado, .fila-accion.pulsado { transform: scale(.96); filter: brightness(1.2); }
 .boton svg, .pastilla svg, .menu svg, .icono svg, .chevron, .pildora svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -140,7 +140,7 @@ body.con-camara .luces { display: none; }
 .logo { width: 28px; height: 28px; border-radius: 8px; background: url(icons/icon-192.png) center / cover; }
 label { display: grid; gap: 6px; font-size: 14px; color: var(--suave); }
 input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 16px; color: var(--tinta);
-  background: rgba(255, 255, 255, .05); border: 1px solid var(--borde); border-radius: 14px; }
+  background: var(--relleno); border: 1px solid var(--borde); border-radius: 14px; }
 
 /* Entrena: semana */
 .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 16px; text-align: center; }
@@ -164,7 +164,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .hero-cuerpo h2 { font-size: 34px; font-weight: 800; }
 .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
 .etiquetas span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
-  background: rgba(255, 255, 255, .06); border: 1px solid var(--borde); }
+  background: var(--relleno); border: 1px solid var(--borde); }
 .etiquetas svg { width: 14px; height: 14px; fill: none; stroke: var(--lima); stroke-width: 2.2; stroke-linecap: round; }
 .hero ol { list-style: none; padding: 0; margin: 4px 0 6px; }
 .hero li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--borde); font-size: 15px; }
@@ -190,7 +190,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .filtros { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 12px; padding: 0 18px; }
 .filtros::-webkit-scrollbar, .carrusel::-webkit-scrollbar { display: none; }
 .filtros button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
-  background: rgba(255, 255, 255, .05); border: 1px solid var(--borde); color: var(--suave); }
+  background: var(--relleno); border: 1px solid var(--borde); color: var(--suave); }
 .filtros button.activo { background: var(--lima); color: var(--sobre-lima); border-color: var(--lima); box-shadow: 0 0 18px -4px var(--lima-brillo); }
 .carrusel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 6px; }
 .plantilla { flex: none; width: 200px; height: 250px; position: relative; overflow: hidden; scroll-snap-align: start; padding: 0;
@@ -227,7 +227,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .rejilla-2 .ajuste { margin: 0; }
 .ajuste .stepper { width: 200px; }
 .stepper { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 6px; }
-.stepper button { height: 52px; display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid var(--borde);
+.stepper button { height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--relleno); border: 1px solid var(--borde);
   font-size: 26px; font-weight: 500; transition: transform .25s var(--ease), box-shadow .25s; }
 .stepper svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .stepper output { white-space: nowrap; text-align: center; font-family: var(--titulos); font-size: 24px; font-weight: 700; }
@@ -236,7 +236,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 /* Anillos */
 .anillo { position: relative; display: grid; place-items: center; }
 .anillo svg { display: block; }
-.anillo .fondo-anillo { stroke: rgba(255, 255, 255, .07); }
+.anillo .fondo-anillo { stroke: var(--relleno); }
 .anillo .valor-anillo { stroke: var(--lima); filter: drop-shadow(0 0 8px var(--lima-brillo)); transition: stroke-dashoffset .8s var(--ease); }
 .anillo-centro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .anillo-centro b { font-family: var(--titulos); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
@@ -248,21 +248,21 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .comida { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px; }
 .comida b { font-family: var(--titulos); }
 .comida small { color: var(--tenue); }
-.comida .borrar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--suave); background: rgba(255, 255, 255, .05); }
+.comida .borrar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--suave); background: var(--relleno); }
 .comida .borrar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* Progreso */
 .semanas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; margin-top: 8px; }
 .semanas p { display: grid; justify-items: center; gap: 4px; font-size: 10px; color: var(--tenue); }
-.semanas i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .1); }
+.semanas i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--relleno); }
 .semanas i.medio { border-color: rgba(200, 255, 46, .5); }
 .semanas i.lleno { border-color: var(--lima); background: var(--lima-tenue); box-shadow: 0 0 12px -2px var(--lima-brillo); }
 .musculos { display: grid; gap: 10px; }
 .musculo { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 10px; font-size: 14px; }
 .musculo span:first-child { text-transform: capitalize; }
 .musculo span:last-child { text-align: right; font-weight: 700; }
-.musculo .pista-barra { position: relative; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .06); }
-.musculo .pista-barra::before { content: ""; position: absolute; left: 33.3%; width: 33.3%; top: -3px; bottom: -3px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
+.musculo .pista-barra { position: relative; height: 8px; border-radius: 99px; background: var(--relleno); }
+.musculo .pista-barra::before { content: ""; position: absolute; left: 33.3%; width: 33.3%; top: -3px; bottom: -3px; border-radius: 4px; background: var(--relleno); }
 .musculo .pista-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--lima); box-shadow: 0 0 10px -2px var(--lima-brillo); }
 .marcas .marca-tile { flex: none; width: 150px; padding: 14px; display: grid; gap: 4px; scroll-snap-align: start; }
 .marca-tile b { font-family: var(--titulos); font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
@@ -300,7 +300,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .cuenta-obj { color: var(--lima); font-weight: 700; font-size: 17px; }
 .ruta svg { display: block; width: 100%; height: auto; }
 .parcial { display: grid; grid-template-columns: 50px 1fr 60px; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; }
-.parcial .pista-barra { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.parcial .pista-barra { height: 6px; border-radius: 99px; background: var(--relleno); overflow: hidden; }
 .parcial .pista-barra i { display: block; height: 100%; background: var(--lima); border-radius: 99px; }
 
 /* Serie en directo */
@@ -357,7 +357,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 .ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .rir { grid-column: 1 / -1; display: grid; gap: 8px; }
 .chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.chips button { min-height: 52px; border-radius: 14px; font-weight: 600; text-align: center; background: rgba(255, 255, 255, .05); border: 1px solid var(--borde);
+.chips button { min-height: 52px; border-radius: 14px; font-weight: 600; text-align: center; background: var(--relleno); border: 1px solid var(--borde);
   transition: transform .25s var(--ease), box-shadow .25s; }
 .chips button.activo { background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); }
 .proxima { margin: 18px 0 12px; color: var(--suave); font-weight: 500; }
@@ -383,3 +383,95 @@ input, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font-size: 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .cristal-flotante, .menu { background: #0e100e; }
 }
+
+/* Sesion guiada y muñeco animado */
+.guia-cifra { font-family: var(--titulos); font-weight: 800; font-size: clamp(72px, 22vw, 120px); line-height: 1; letter-spacing: -0.04em; margin: 0; }
+.anim { width: 100%; max-width: 420px; }
+.anim svg { width: 100%; height: auto; display: block; }
+.fig-cuerpo, .fig-lejos { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 10; }
+.fig-cuerpo { stroke: var(--lima); }
+.fig-lejos { stroke: var(--lima); opacity: .4; }
+.fig-cabeza { fill: var(--lima); }
+.fig-prop { stroke: var(--tenue); stroke-width: 3; stroke-linecap: round; fill: var(--tenue); }
+.pasos { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 8px; }
+.pasos li { color: var(--suave); padding-left: 4px; transition: color .25s; }
+.pasos li.activo { color: var(--tinta); font-weight: 600; }
+
+/* ===== Tema iPhone: claro (por defecto), oscuro del sistema y oscuro con camara ===== */
+:root {
+  --fondo: #f2f2f7;
+  --carta: #fff;
+  --carta-2: #fff;
+  --borde: rgba(60, 60, 67, .16);
+  --borde-fuerte: rgba(60, 60, 67, .3);
+  --tinta: #000;
+  --suave: rgba(60, 60, 67, .62);
+  --tenue: rgba(60, 60, 67, .5);
+  --lima: #248a3d;
+  --lima-brillo: transparent;
+  --lima-tenue: rgba(36, 138, 61, .12);
+  --sobre-lima: #fff;
+  --relleno: rgba(120, 120, 128, .12);
+  --vidrio: rgba(255, 255, 255, .72);
+  --barra: rgba(249, 249, 249, .88);
+  --sombra: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #000; --carta: #1c1c1e; --carta-2: #1c1c1e;
+    --borde: rgba(84, 84, 88, .5); --borde-fuerte: rgba(84, 84, 88, .75);
+    --tinta: #fff; --suave: rgba(235, 235, 245, .6); --tenue: rgba(235, 235, 245, .45);
+    --lima: #c8ff2e; --lima-tenue: rgba(200, 255, 46, .14); --sobre-lima: #0a0d02;
+    --relleno: rgba(120, 120, 128, .24); --vidrio: rgba(30, 30, 32, .72); --barra: rgba(22, 22, 24, .88);
+  }
+}
+body.con-camara, #p-vivo, #p-carrera {
+  --fondo: #000; --carta: #1c1c1e; --carta-2: #1c1c1e;
+  --borde: rgba(84, 84, 88, .5); --borde-fuerte: rgba(84, 84, 88, .75);
+  --tinta: #fff; --suave: rgba(235, 235, 245, .6); --tenue: rgba(235, 235, 245, .45);
+  --lima: #c8ff2e; --lima-tenue: rgba(200, 255, 46, .14); --sobre-lima: #0a0d02;
+  --relleno: rgba(120, 120, 128, .24); --vidrio: rgba(30, 30, 32, .72); --barra: rgba(22, 22, 24, .88);
+  color-scheme: dark;
+}
+
+.luces, .neon { display: none; }
+h1 { font-size: clamp(30px, 8vw, 36px); font-weight: 700; letter-spacing: -0.022em; line-height: 1.1; }
+h1 em, h3 em { text-shadow: none; }
+h2 { font-weight: 600; letter-spacing: -0.015em; }
+.antetitulo { font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+.carta { border: 0; border-radius: 14px; background: var(--carta); box-shadow: none; }
+.cristal-flotante { background: var(--vidrio); border: .5px solid var(--borde); box-shadow: none; }
+.hero-cuerpo { padding-top: 18px; }
+.fecha-hero { position: static; padding: 16px 18px 0; }
+.fecha-hero span, .plantilla .nivel { background: var(--relleno); border: 0; }
+.hero li, .rutina li { border-top-width: .5px; }
+.boton { min-height: 50px; border-radius: 14px; font-weight: 600; }
+.boton.grande { min-height: 54px; font-size: 17px; }
+.primario { box-shadow: none; }
+.cristal-boton { background: var(--relleno); border: 0; }
+#gu-duele { color: var(--rojo); }
+.filtros button { background: var(--relleno); border: 0; }
+.filtros button.activo { box-shadow: none; }
+.etiquetas span { border: 0; }
+.icono { border-radius: 9px; }
+input, textarea { background: var(--relleno); border: 0; border-radius: 12px; }
+.stepper button { border: 0; }
+.semana b { border-width: .5px; }
+.semana .hoy b, .play, .anillo .valor-anillo, .musculo .pista-barra i, .semanas i.lleno { box-shadow: none; filter: none; }
+.pastilla[aria-pressed="true"] { background: var(--relleno); color: var(--tinta); }
+#b-mano[aria-pressed="true"] { background: var(--lima); color: var(--sobre-lima); }
+.rutina.hoy { box-shadow: inset 0 0 0 1.5px var(--lima); }
+
+/* Barra de pestañas */
+.menu { left: 0; translate: none; bottom: 0; width: 100%; height: calc(56px + var(--seguro-abajo)); padding: 4px 8px var(--seguro-abajo);
+  border-radius: 0; border: 0; border-top: .5px solid var(--borde); background: var(--barra); box-shadow: none; }
+.menu button { height: 48px; border-radius: 10px; }
+.menu button.activo { background: none; box-shadow: none; color: var(--lima); }
+.menu .central { width: 56px; height: 56px; margin: -14px auto 0; border: 4px solid var(--fondo); background: var(--lima); box-shadow: none; }
+.pantalla.con-menu { padding-bottom: calc(var(--seguro-abajo) + 90px); }
+.pista { bottom: calc(var(--seguro-abajo) + 72px); }
+
+/* Filas dentro de una tarjeta: lista agrupada con separador fino, sin tarjetas anidadas */
+.bloque .fila-accion { background: none; border-radius: 0; border-top: .5px solid var(--borde); margin: 0; min-height: 60px; padding-inline: 0; }
+.bloque > .fila-accion:first-of-type { border-top: 0; }
+.pantalla .fila-accion .icono + .texto b { font-weight: 600; }

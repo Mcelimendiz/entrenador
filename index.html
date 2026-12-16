@@ -75,6 +75,7 @@
   </header>
   <div id="e-semana" class="semana"></div>
   <section id="e-hero"></section>
+  <section id="e-dia"></section>
   <button id="e-corto" class="fila-accion carta" hidden>
     <span class="icono"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
     <span class="texto"><b>¿Poco tiempo?</b><small id="e-corto-txt"></small></span>
@@ -116,6 +117,8 @@
     <h1>Mis <em>rutinas</em></h1>
   </header>
   <section id="r-rutinas"></section>
+  <div class="cabecera-seccion"><h2>Programas y rutinas fijas</h2></div>
+  <section id="r-biblioteca"></section>
 </main>
 
 <!-- Configurar entreno libre -->
@@ -350,6 +353,78 @@
   <button id="r-guardar" class="boton primario">Guardar</button>
   <p id="r-estado" class="sub" role="status"></p>
   <button id="r-inicio" class="boton cristal-boton" hidden>Volver al inicio</button>
+</main>
+
+<!-- Previa de una rutina fija o programa -->
+<main id="p-previa" class="pantalla" hidden>
+  <button class="boton cristal-boton atras" data-volver>Volver</button>
+  <header class="titular">
+    <p id="pv-tipo" class="antetitulo"></p>
+    <h1 id="pv-nombre"></h1>
+    <p id="pv-sub" class="sub"></p>
+  </header>
+  <section id="pv-amanecer" class="carta bloque" hidden>
+    <p id="pv-amanecer-txt" class="etiqueta"></p>
+    <div id="pv-amanecer-opciones" class="filtros"></div>
+  </section>
+  <section id="pv-nivel" class="carta bloque" hidden></section>
+  <p class="antetitulo">Dónde entrenas</p>
+  <div id="pv-sitios" class="filtros"></div>
+  <section id="pv-bloques"></section>
+  <section id="pv-tests" hidden></section>
+  <p id="pv-aviso" class="sub"></p>
+  <button id="pv-empezar" class="boton primario grande">Empezar</button>
+</main>
+
+<!-- Sesion guiada (sin camara) -->
+<main id="p-guia" class="pantalla" hidden>
+  <header class="titular">
+    <p id="gu-progreso" class="antetitulo"></p>
+    <h1 id="gu-nombre"></h1>
+    <p id="gu-detalle" class="sub"></p>
+  </header>
+  <section class="carta bloque centro">
+    <div id="gu-anim" class="anim" hidden></div>
+    <p id="gu-cifra" class="guia-cifra"></p>
+    <p id="gu-objetivo" class="sub"></p>
+  </section>
+  <button id="gu-hecho" class="boton primario grande">Hecho</button>
+  <button id="gu-duele" class="boton cristal-boton">Duele, saltar</button>
+  <section id="gu-como" class="carta bloque">
+    <p class="etiqueta">Cómo se hace</p>
+    <ol id="gu-pasos" class="pasos"></ol>
+    <button id="gu-voz" class="boton cristal-boton" type="button">Escuchar los pasos</button>
+  </section>
+  <button id="gu-terminar" class="boton cristal-boton">Terminar rutina</button>
+</main>
+
+<!-- Fin de sesion guiada -->
+<main id="p-guia-fin" class="pantalla" hidden>
+  <header class="titular"><p class="antetitulo">Rutina terminada</p><h1 id="gf-titulo"></h1><p id="gf-sub" class="sub"></p></header>
+  <section id="gf-dolor" class="carta bloque" hidden>
+    <p id="gf-dolor-txt" class="etiqueta"></p>
+    <div id="gf-dolor-chips"></div>
+    <p class="sub">0 = nada, 10 = el peor dolor</p>
+  </section>
+  <div id="gf-lista"></div>
+  <label class="notas">¿Cómo te has sentido?<textarea id="gf-notas" rows="3" placeholder="Molestias, sensaciones, lo que quieras que sepa tu entrenador"></textarea></label>
+  <button id="gf-guardar" class="boton primario">Guardar</button>
+  <p id="gf-estado" class="sub" role="status"></p>
+  <button id="gf-inicio" class="boton cristal-boton" hidden>Volver al inicio</button>
+</main>
+
+<!-- Test de flexibilidad -->
+<main id="p-test" class="pantalla" hidden>
+  <button id="t-volver" class="boton cristal-boton atras">Volver</button>
+  <header class="titular">
+    <p class="antetitulo">Test</p>
+    <h1 id="t-nombre"></h1>
+    <p id="t-ultimo" class="sub"></p>
+  </header>
+  <section class="carta bloque"><p class="etiqueta">Cómo se mide</p><ol id="t-pasos" class="pasos"></ol></section>
+  <section class="carta bloque"><p id="t-etiqueta" class="etiqueta"></p><div id="t-valor"></div></section>
+  <button id="t-guardar" class="boton primario">Guardar test</button>
+  <p id="t-estado" class="sub" role="status"></p>
 </main>
 
 <script type="module" src="js/app.js"></script>

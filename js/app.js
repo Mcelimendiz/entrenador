@@ -9,9 +9,10 @@ import { PLANTILLAS, FILTROS, minutos, totalSeries } from './plantillas.js';
 import { conectarCorrer, abrirCorrer, salirCorrer } from './correr.js';
 import { conectarCome, pintarCome } from './come.js';
 import { pintarProgreso, seriesPorMusculo, diasHechos } from './progreso.js';
+import { conectarGuia, pintarGuia } from './guia.js';
 
 const PANTALLAS = ['login', 'entrena', 'libre', 'rutinas', 'config', 'come', 'progreso', 'perfil',
-  'correr', 'carrera', 'fin-carrera', 'vivo', 'serie', 'resumen'];
+  'correr', 'carrera', 'fin-carrera', 'vivo', 'serie', 'resumen', 'previa', 'guia', 'guia-fin', 'test'];
 const TABS = ['entrena', 'come', 'progreso', 'perfil'];
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const NEON = [[8, 0], [21, 18], [64, 6], [80, 26], [92, 10]];   // [left %, top %] de las barras de luz
@@ -150,6 +151,7 @@ async function cargar() {
   lista = h;
   pintarRutinas(r.offline);
   pintarSemana(); pintarHero(); pintarRecupera();
+  pintarGuia(lista).catch((e) => console.error('Error con la biblioteca', e));
   if (actual === 'progreso') pintarProgreso(lista);
   pintarSync(await sincronizar());
 }
@@ -262,6 +264,7 @@ function conectar() {
   conectarEntreno();
   conectarCorrer({ mostrar, alSalir: volver });
   conectarCome();
+  conectarGuia({ mostrar, alSalir: volver });
   alCambiarMano((si, error) => {
     pintarControles();
     if (error) alert('No se pudo activar la cámara para el control con la mano.');

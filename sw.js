@@ -1,9 +1,9 @@
 // Cache para que la app abra rapido y funcione con mala cobertura en el gimnasio.
-const VERSION = 'entrenador-v5';
+const VERSION = 'entrenador-v6';
 const PROPIOS = [
   './', 'index.html', 'styles.css', 'config.js', 'manifest.webmanifest',
   'js/app.js', 'js/entreno.js', 'js/motor.js', 'js/ejercicios.js', 'js/geo.js', 'js/pose.js', 'js/voz.js', 'js/db.js',
-  'js/camara.js', 'js/mano.js', 'js/graficas.js', 'js/ui.js', 'js/plantillas.js', 'js/correr.js', 'js/come.js', 'js/progreso.js',
+  'js/camara.js', 'js/mano.js', 'js/graficas.js', 'js/ui.js', 'js/plantillas.js', 'js/correr.js', 'js/come.js', 'js/progreso.js', 'js/plan.js', 'js/guia.js', 'js/anim.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 const EXTERNOS = ['cdn.jsdelivr.net', 'storage.googleapis.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
